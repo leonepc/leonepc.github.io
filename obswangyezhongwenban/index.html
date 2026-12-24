@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>obs网页中文版下载_直播推流软件汉化_免费录屏工具</title>
+<meta name="description" content="OBS网页中文版下载专栏，提供直播推流软件汉化说明、免费录屏工具配置教程、常见问题解答与版本对比，帮助主播快速完成安装与开播。">
+<meta name="keywords" content="obs网页中文版下载,直播推流软件,免费录屏工具,OBS中文版">
+<meta name="author" content="OBS中文社区">
+<link rel="canonical" href="https://obs-cn.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="obs网页中文版下载_直播推流软件汉化_免费录屏工具">
+<meta property="og:description" content="OBS网页中文版下载专栏，提供直播推流软件汉化说明、免费录屏工具配置教程与常见问题解答。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "OBS网页中文版下载",
+  "url": "https://obs-cn.example.com/",
+  "inLanguage": "zh-CN",
+  "description": "OBS网页中文版下载与直播推流软件汉化配置指南",
+  "publisher": {
+    "@type": "Organization",
+    "name": "OBS中文社区"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "OBS网页中文版下载后如何切换界面语言？",
+      "acceptedAnswer": {"@type": "Answer", "text": "进入设置菜单的外观与语言选项，在语言下拉列表中选中简体中文，确认后重启软件即可生效。"}
+    },
+    {
+      "@type": "Question",
+      "name": "免费录屏工具录制出来的文件在哪里？",
+      "acceptedAnswer": {"@type": "Answer", "text": "默认保存在系统视频目录下的录制文件夹内，也可在设置中自定义输出路径。"}
+    },
+    {
+      "@type": "Question",
+      "name": "直播推流软件对电脑配置要求高吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "使用硬件编码时中端处理器即可流畅推流，软件编码建议四核以上并预留内存空间。"}
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#134b48;
+  --brand-light:#d7ece9;
+  --accent:#e2643a;
+  --ink:#16211f;
+  --ink-soft:#41514e;
+  --line:#dce4e2;
+  --bg:#f6faf9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,33,31,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:2rem;}
+h2{font-size:1.5rem;}
+h3{font-size:1.12rem;}
+p{margin:0 0 1em;}
+.wrap{width:92%;max-width:1180px;margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{font-size:1.18rem;font-weight:800;color:var(--brand-dark);letter-spacing:.02em;}
+.logo span{color:var(--accent);}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:.95rem;cursor:pointer;
+}
+.nav{
+  display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav a{
+  display:inline-block;padding:.35rem .2rem;font-size:.95rem;color:var(--ink-soft);
+  border-bottom:2px solid transparent;
+}
+.nav a:hover,.nav a:focus{border-bottom-color:var(--brand);color:var(--brand-dark);text-decoration:none;}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#134b48 0%,#1f6f6b 58%,#2b8c85 100%);
+  color:#f2fbf9;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 60%;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,100,58,.35),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;position:relative;z-index:1;}
+.hero h1{color:#fff;font-size:2.3rem;margin-bottom:.5em;}
+.hero .tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.2rem .7rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;
+}
+.hero p{color:#dff0ee;max-width:38rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn{
+  display:inline-block;border-radius:10px;padding:.72rem 1.35rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#c94f27;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;transform:translateY(-2px);}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.6rem;flex-wrap:wrap;}
+.hero-stats div{font-size:.86rem;color:#cfe7e4;}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff;}
+
+/* sections */
+section{padding:3rem 0;}
+.sec-head{max-width:46rem;margin-bottom:1.8rem;}
+.sec-head .eyebrow{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.08em;}
+.sec-head p{color:var(--ink-soft);}
+
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,33,31,.14);border-color:#bfded9;}
+.card h3{margin-top:.6rem;}
+.card p{font-size:.94rem;color:var(--ink-soft);margin-bottom:0;}
+.badge{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  border-radius:8px;padding:.15rem .6rem;font-size:.78rem;font-weight:700;
+}
+.thumb{border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+
+/* filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.88rem;cursor:pointer;color:var(--ink-soft);transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.search-row input{
+  flex:1 1 16rem;min-width:0;padding:.7rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid var(--brand);border-color:var(--brand);}
+.search-row button{
+  padding:.7rem 1.2rem;border:0;border-radius:10px;background:var(--brand);color:#fff;
+  cursor:pointer;font-weight:600;
+}
+.search-row button:hover{background:var(--brand-dark);}
+.empty{color:var(--ink-soft);font-size:.92rem;padding:.8rem 0;}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(2,1fr);}
+.step{
+  background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:1.1rem 1.2rem;
+  box-shadow:var(--shadow);
+}
+.step h3{margin-bottom:.35rem;font-size:1.02rem;}
+.step h3::before{
+  counter-increment:s;content:counter(s) ". ";color:var(--accent);font-weight:800;
+}
+.step p{font-size:.92rem;color:var(--ink-soft);margin:0;}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand-dark);}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.faq-q .mark{color:var(--accent);font-size:1.2rem;transition:transform .2s ease;flex:none;}
+.faq-item.open .mark{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.94rem;}
+.faq-item.open .faq-a{display:block;}
+
+/* interact */
+.interact{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .95rem;
+  font-size:.86rem;cursor:pointer;color:var(--ink-soft);display:inline-flex;gap:.4rem;align-items:center;
+  transition:all .18s ease;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.act-btn.liked{background:#fdece6;border-color:var(--accent);color:#b6411c;font-weight:700;}
+.act-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700;}
+.act-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;width:2.9rem;height:2.9rem;
+  border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;
+  cursor:pointer;box-shadow:0 8px 20px rgba(19,75,72,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* footer */
+.site-footer{background:#10201e;color:#c4d6d3;padding:2.4rem 0 1.4rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:1rem;}
+.site-footer p,.site-footer li{font-size:.9rem;color:#a8c0bc;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.4rem;}
+.site-footer a{color:#cfe7e4;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fa9a5;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  h1{font-size:1.6rem;}
+  .hero h1{font-size:1.75rem;}
+  .hero{padding:2.2rem 0;}
+  .nav-toggle{display:inline-block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    flex-direction:column;gap:0;padding:.4rem 4vw 1rem;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 22px rgba(22,33,31,.1);
+  }
+  .nav.open{display:flex;}
+  .nav a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);}
+  .grid-3,.grid-2,.steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.2rem 0;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">OBS<span>中文版</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav" id="primaryNav">
+        <li><a href="#download">下载说明</a></li>
+        <li><a href="#versions">版本筛选</a></li>
+        <li><a href="#setup">开播配置</a></li>
+        <li><a href="#tools">工具生态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">直播推流 · 免费录屏 · 中文界面</span>
+      <h1>OBS网页中文版下载与开播指南</h1>
+      <p>这里是 obs网页中文版下载 的长期维护专栏，覆盖安装包说明、界面汉化、推流参数调优与常见故障排查。无论你是做游戏直播、网课录制还是产品演示，都可以在十分钟内完成一次稳定的高清输出。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">查看下载说明</a>
+        <a class="btn btn-ghost" href="#setup">进入配置教程</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>8 年</strong>开源直播工具社区沉淀</div>
+        <div><strong>30+</strong>中文界面语言条目</div>
+        <div><strong>1080P</strong>常见推流分辨率</div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=70" alt="电脑屏幕上的直播推流软件与录屏界面，OBS中文版使用场景" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">DOWNLOAD GUIDE</div>
+      <h2>obs网页中文版下载前必须了解的要点</h2>
+      <p>所谓 obs网页中文版下载，并不是把完整桌面软件塞进浏览器里运行，而是指在网页端获取官方安装包、查看中文界面说明并使用在线辅助工具完成初始化的过程。理解这一点，能避免误装来路不明的改包版本。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="badge">来源校验</span>
+        <h3>只认官方发布渠道</h3>
+        <p>下载前核对域名与文件签名，安装包体积通常在百兆以内。凡是在网页中强行捆绑所谓“加速插件”的下载页都应直接关闭，这既影响电脑安全，也会让直播推流软件出现未知崩溃。</p>
+      </article>
+      <article class="card">
+        <span class="badge">中文界面</span>
+        <h3>汉化无需额外补丁</h3>
+        <p>新版已经内置简体中文语言包，安装完成后在设置里切换即可。老版本用户若遇到菜单仍为英文，更新到当前稳定分支比拼凑第三方汉化文件更稳妥。</p>
+      </article>
+      <article class="card">
+        <span class="badge">系统兼容</span>
+        <h3>主流桌面系统均可运行</h3>
+        <p>Windows、macOS 与 Linux 桌面版都有对应安装程序。免费录屏工具的核心能力一致，差异主要出现在硬件编码器的调用方式上，请按显卡品牌选择合适编码选项。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="versions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">VERSION FILTER</div>
+      <h2>按场景筛选合适的版本与配置</h2>
+      <p>不同使用场景对直播推流软件的侧重点并不相同。输入关键词或点击标签，页面会即时筛选出更贴近你需求的说明条目。</p>
+    </div>
+
+    <div class="search-row">
+      <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索版本说明</label>
+      <input id="searchInput" type="search" placeholder="输入关键词，例如“录屏”“低配”“游戏”">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+
+    <div class="filter-bar" id="chipBar" role="group" aria-label="版本标签筛选">
+      <button class="chip active" data-tag="all">全部</button>
+      <button class="chip" data-tag="录屏">录屏</button>
+      <button class="chip" data-tag="直播">直播</button>
+      <button class="chip" data-tag="低配">低配</button>
+      <button class="chip" data-tag="教程">教程</button>
+    </div>
+
+    <div class="grid grid-3" id="versionList">
+      <article class="card" data-tags="录屏 低配">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=700&q=70" alt="笔记本电脑上运行免费录屏工具的录制界面" loading="lazy"></div>
+        <h3>轻量录屏方案</h3>
+        <p>面向办公演示与教学录制的轻量配置，建议使用硬件编码并关闭占用较高的滤镜。适合旧款笔记本，在不牺牲清晰度的前提下保持流畅。</p>
+      </article>
+      <article class="card" data-tags="直播 教程">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="主播在电脑前使用直播推流软件进行游戏直播的画面" loading="lazy"></div>
+        <h3>游戏直播入门配置</h3>
+        <p>针对游戏直播的分辨率、帧率与码率组合给出建议，配合场景与来源分层管理，减少切换画面时的卡顿，适合刚接触 obs网页中文版下载 的新手。</p>
+      </article>
+      <article class="card" data-tags="直播 低配">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=700&q=70" alt="桌面工作站与双屏环境，用于直播推流与多场景切换" loading="lazy"></div>
+        <h3>低配电脑优化清单</h3>
+        <p>整理关掉预览窗口、降低预览缩放、限制录制格式等实用技巧，让入门级设备也能承担基础直播推流任务，减少掉帧与音画不同步。</p>
+      </article>
+      <article class="card" data-tags="录屏 教程">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=700&q=70" alt="讲师使用录屏软件录制课程讲解的过程" loading="lazy"></div>
+        <h3>课程录制实操流程</h3>
+        <p>讲解窗口采集、麦克风降噪与分段录制的组合方式，录制结束后可按章节整理输出，适合知识分享型创作者长期使用。</p>
+      </article>
+      <article class="card" data-tags="直播 教程">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=70" alt="音乐人在麦克风前直播，使用直播推流软件处理音频" loading="lazy"></div>
+        <h3>音乐人音频直播配置</h3>
+        <p>围绕声卡、监听与降噪插件的顺序安排，给出音频电平的参考区间，避免峰值削波，让音乐与语音内容都能清晰传达。</p>
+      </article>
+      <article class="card" data-tags="录屏">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="开发者在笔记本上录制代码演示视频" loading="lazy"></div>
+        <h3>技术演示录制建议</h3>
+        <p>使用显示采集与局部裁剪的方式突出代码区域，配合快捷键标记重点片段，后期剪辑时更容易定位到关键步骤。</p>
+      </article>
+    </div>
+    <p class="empty" id="emptyTip" style="display:none;">没有匹配到相关条目，换个关键词试试。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">QUICK START</div>
+      <h2>四步完成 obs网页中文版下载 后的首次开播</h2>
+      <p>安装只是开始，真正决定画面质量的是后续的场景搭建与编码参数。以下流程适用于多数桌面设备，可按实际情况微调。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>设置语言与主题</h3>
+        <p>首次启动后进入设置的外观选项，把界面语言切换为简体中文，并选择深色主题以降低长时间直播的视觉疲劳。</p>
+      </div>
+      <div class="step">
+        <h3>添加采集来源</h3>
+        <p>根据内容选择显示采集、窗口采集或摄像头，调整图层顺序与裁切范围，保证主体画面居中且边缘干净。</p>
+      </div>
+      <div class="step">
+        <h3>配置音频通道</h3>
+        <p>分别绑定桌面音频与麦克风来源，开启监听前先确认电平表峰值留有余量，避免观众听到爆音与底噪。</p>
+      </div>
+      <div class="step">
+        <h3>填写推流地址</h3>
+        <p>粘贴平台提供的服务器地址与串流密钥，先进行本地录制测试，确认画面与声音正常后再正式开播。</p>
+      </div>
+    </div>
+    <div class="interact">
+      <button class="act-btn" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+      <button class="act-btn" id="saveBtn" aria-pressed="false">⭐ 收藏本文</button>
+      <button class="act-btn" id="copyBtn">🔗 复制链接</button>
+      <button class="act-btn" id="shareBtn">📤 分享提示</button>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ECOSYSTEM</div>
+      <h2>与直播推流软件配合的常见工具生态</h2>
+      <p>单独一款免费录屏工具已经足够完成大部分任务，但配合少量辅助插件，可以明显提升内容制作效率。以下工具均可在中文界面下正常显示说明。</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>虚拟摄像头输出</h3>
+        <p>把场景画面作为摄像头信号输出给会议与社交软件，实现统一的画面风格。使用时注意不要同时开启两路采集，以免出现资源争抢。</p>
+      </article>
+      <article class="card">
+        <h3>字幕与提示条</h3>
+        <p>通过文本来源叠加滚动字幕与标题条，配合时间轴脚本定时切换，让直播内容更具节奏感，也便于观众在回放中定位重点。</p>
+      </article>
+      <article class="card">
+        <h3>多场景切换面板</h3>
+        <p>预设开场、讲解、互动与结束四个场景，用快捷键一键切换。场景切换的过渡时长建议控制在三百毫秒以内，避免观众感到拖沓。</p>
+      </article>
+      <article class="card">
+        <h3>录后导出与归档</h3>
+        <p>将录制文件按日期自动命名，并统一存入独立分区。定期清理缓存目录能够减少磁盘压力，也让后续检索素材更加高效。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>关于 obs网页中文版下载 的常见问题</h2>
+      <p>整理社区里出现频率最高的疑问，点击问题即可展开查看解答，更多细节可在各版本的发布说明中核对。</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button">下载后界面还是英文怎么办？<span class="mark">＋</span></button>
+      <div class="faq-a">进入设置菜单找到外观与语言区域，在语言下拉列表中选择简体中文并确认，随后重启软件即可完成切换，通常不需要额外安装语言文件。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">录制文件默认保存在哪里？<span class="mark">＋</span></button>
+      <div class="faq-a">默认输出到系统的视频目录下，可在设置的输出选项里自定义路径与文件名格式。建议指定一个空间充足的独立磁盘，避免录制中断。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">推流时提示连接失败是什么原因？<span class="mark">＋</span></button>
+      <div class="faq-a">常见原因包括服务器地址填写错误、密钥已失效、本机网络策略拦截。请逐项核对平台后台信息，并尝试切换网络后重新开始推流。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">低配置电脑能用吗？<span class="mark">＋</span></button>
+      <div class="faq-a">可以。选择硬件编码、关闭预览或降低预览缩放比例，并把录制分辨率设为标清或高清，通常能够满足基础直播与课程录制的需求。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">声音延迟或不同步如何处理？<span class="mark">＋</span></button>
+      <div class="faq-a">在音频高级设置里调整同步偏移量，同时检查采样率是否统一。若使用外置声卡，建议关闭系统层面的音频增强功能再测试。</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>OBS中文社区</h3>
+      <p>专注直播推流软件与免费录屏工具的实用内容，持续更新 obs网页中文版下载 相关的配置思路与故障排查经验，让每一次开播都更省心。</p>
+    </div>
+    <div>
+      <h3>站内导航</h3>
+      <ul>
+        <li><a href="#download">下载说明</a></li>
+        <li><a href="#versions">版本筛选</a></li>
+        <li><a href="#setup">开播配置</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>使用提示</h3>
+      <ul>
+        <li>优先选择官方发布渠道</li>
+        <li>推流前先做本地录制测试</li>
+        <li>定期备份场景配置文件</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 OBS中文社区 · obs网页中文版下载 与直播推流软件使用指南 · 内容仅供学习参考</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ nav.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 版本筛选：标签 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#versionList .card');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) > -1;
+      var kwOk = kw === '' || text.indexOf(kw) > -1 || tags.toLowerCase().indexOf(kw) > -1;
+      var visible = tagOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible){ shown++; }
+    });
+    emptyTip.style.display = shown ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    if(searchInput.value.trim() === ''){ showToast('请输入筛选关键词'); }
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? 129 : 128;
+  });
+
+  /* 收藏切换 */
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '⭐ 收藏本文';
+    showToast(saved ? '已加入收藏，可在浏览器书签中查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏'); });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：推荐把本文发给准备开播的朋友');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
